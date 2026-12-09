@@ -40,6 +40,12 @@
 .form-label{display:block;font-size:12px;font-weight:750;color:#46564b;margin:13px 0 6px}
 .form-input{display:block;width:100%;border:1px solid #dce2d8;background:#fbfcf9;border-radius:10px;padding:12px 13px;color:#17251f;font:inherit;font-size:14px;outline:none}
 .form-input:focus{border-color:#6b8b63;box-shadow:0 0 0 3px #6b8b631c}
+.phone-input-wrap{display:flex;align-items:center;border:1px solid #dce2d8;background:#fbfcf9;border-radius:10px;overflow:hidden}
+.phone-prefix{padding:12px 14px;font-weight:700;color:#173d30;border-right:1px solid #dce2d8;white-space:nowrap}
+.phone-input-wrap .phone-number{border:0;border-radius:0;background:transparent;box-shadow:none;min-width:0}
+.phone-input-wrap:focus-within{border-color:#6b8b63;box-shadow:0 0 0 3px #6b8b631c}
+.phone-input-wrap .phone-number:focus{box-shadow:none}
+
 .form-textarea{resize:vertical;min-height:85px}
 .enquiry-panel form .btn{margin-top:17px;width:100%}
 .enquiry-panel form .smallprint{color:#78847b}
@@ -110,7 +116,12 @@
 <label class="form-label" for="buyer-name">Full name *</label>
 <input class="form-input" id="buyer-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Enter your full name" required>
 <label class="form-label" for="buyer-phone">Phone number *</label>
-<input class="form-input" id="buyer-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="Enter your mobile number" required>
+<div class="phone-input-wrap">
+  <span class="phone-prefix" aria-hidden="true">+91</span>
+  <input class="form-input phone-number" id="buyer-phone" name="phone-display" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" minlength="10" pattern="[6-9][0-9]{9}" placeholder="Enter 10-digit mobile number" title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9" required>
+</div>
+<input type="hidden" id="buyer-phone-e164" name="phone">
+<div class="captcha-help">Enter 10 digits only. The +91 country code is added automatically.</div>
 <label class="form-label" for="buyer-address">Your address *</label>
 <textarea class="form-input form-textarea" id="buyer-address" name="address" rows="3" maxlength="500" autocomplete="street-address" placeholder="Enter your current address" required></textarea>
 <label class="form-label" for="buyer-message">Message (optional)</label>
@@ -158,6 +169,17 @@ document.getElementById('year').textContent = new Date().getFullYear();
 const enquiryForm = document.getElementById('land-enquiry-form');
 const responseFrame = document.getElementById('enquiry-response-frame');
 const successPanel = document.getElementById('enquiry-success');
+const phoneInput = document.getElementById('buyer-phone');
+const phoneE164 = document.getElementById('buyer-phone-e164');
+
+phoneInput.addEventListener('input', function () {
+  let digits = this.value.replace(/\\D/g, '');
+  if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+  this.value = digits.slice(0, 10);
+  this.setCustomValidity('');
+  phoneE164.value = '';
+});
+
 let enquirySending = false;
 
 enquiryForm.addEventListener('submit', function (event) {
@@ -180,6 +202,16 @@ enquiryForm.addEventListener('submit', function (event) {
     status.style.color = '#9a4c2e';
     return;
   }
+  const mobile = phoneInput.value;
+  if (!/^[6-9]\\d{9}$/.test(mobile)) {
+    event.preventDefault();
+    phoneInput.setCustomValidity('Enter a valid 10-digit Indian mobile number.');
+    phoneInput.reportValidity();
+    return;
+  }
+  phoneInput.setCustomValidity('');
+  phoneE164.value = '+91' + mobile;
+
   if (enquirySending) {
     event.preventDefault();
     return;
