@@ -173,7 +173,7 @@ const phoneInput = document.getElementById('buyer-phone');
 const phoneE164 = document.getElementById('buyer-phone-e164');
 
 phoneInput.addEventListener('input', function () {
-  let digits = this.value.replace(/\\D/g, '');
+  let digits = this.value.replace(/\D/g, '');
   if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
   this.value = digits.slice(0, 10);
   this.setCustomValidity('');
@@ -203,7 +203,7 @@ enquiryForm.addEventListener('submit', function (event) {
     return;
   }
   const mobile = phoneInput.value;
-  if (!/^[6-9]\\d{9}$/.test(mobile)) {
+  if (!/^[6-9]\d{9}$/.test(mobile)) {
     event.preventDefault();
     phoneInput.setCustomValidity('Enter a valid 10-digit Indian mobile number.');
     phoneInput.reportValidity();
