@@ -133,11 +133,17 @@
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 const enquiryForm = document.getElementById('land-enquiry-form');
+const responseFrame = document.getElementById('enquiry-response-frame');
+const successPanel = document.getElementById('enquiry-success');
+let enquirySending = false;
+
 enquiryForm.addEventListener('submit', function (event) {
   const endpoint = enquiryForm.getAttribute('action');
   const siteKey = document.querySelector('.cf-turnstile')?.getAttribute('data-sitekey') || '';
   const captchaResponse = enquiryForm.querySelector('[name="cf-turnstile-response"]')?.value || '';
   const status = document.getElementById('formStatus');
+  const submitButton = enquiryForm.querySelector('button[type="submit"]');
+
   if (!endpoint || endpoint.includes('YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') ||
       siteKey.includes('YOUR_CLOUDFLARE_TURNSTILE_SITE_KEY')) {
     event.preventDefault();
@@ -149,7 +155,29 @@ enquiryForm.addEventListener('submit', function (event) {
     event.preventDefault();
     status.textContent = 'Please complete the human verification before submitting.';
     status.style.color = '#9a4c2e';
+    return;
   }
+  if (enquirySending) {
+    event.preventDefault();
+    return;
+  }
+
+  enquirySending = true;
+  status.textContent = 'Sending your enquiry securely… Please wait.';
+  status.style.color = '#315b47';
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending…';
+  }
+});
+
+responseFrame.addEventListener('load', function () {
+  if (!enquirySending) return;
+  successPanel.hidden = false;
+  document.body.style.overflow = 'hidden';
+  window.setTimeout(function () {
+    window.location.href = '/';
+  }, 5000);
 });
 </script>
 </body>
