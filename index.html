@@ -105,7 +105,7 @@
 <div class="kicker">Send an enquiry</div>
 <h3 style="font:500 27px Georgia,serif;margin:9px 0">Interested in this land?</h3>
 <p>Leave your details and the owner can contact you to discuss the property or arrange a site visit.</p>
-<form id="land-enquiry-form" name="land-enquiry" method="POST" action="https://script.google.com/macros/s/AKfycbw23atyjbFk8mFWbvLJqe9PsDCCg07iMGIVdaZ8LUfGlRKDmk1WtXatn32zGy0Pv6qYvA/exec" target="_blank">
+<form id="land-enquiry-form" name="land-enquiry" method="POST" action="https://script.google.com/macros/s/AKfycbw23atyjbFk8mFWbvLJqe9PsDCCg07iMGIVdaZ8LUfGlRKDmk1WtXatn32zGy0Pv6qYvA/exec" target="enquiry-response-frame">
 <div class="honeypot" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <label class="form-label" for="buyer-name">Full name *</label>
 <input class="form-input" id="buyer-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Enter your full name" required>
@@ -123,7 +123,30 @@
 <input type="hidden" name="property" value="One 2,400 sq. ft. land parcel at 6Q62+27F, Pandiapada, Odisha 752054">
 <button class="btn" type="submit">Submit enquiry ↗</button>
 <div class="smallprint" id="formStatus" aria-live="polite">Your contact details will be used only to respond to this property enquiry.</div>
+
 </form>
+<iframe name="enquiry-response-frame" id="enquiry-response-frame" title="Enquiry submission response" style="display:none" aria-hidden="true"></iframe>
+<div id="enquiry-success" class="success-overlay" role="dialog" aria-modal="true" aria-labelledby="success-title" hidden>
+  <div class="success-card">
+    <div class="success-mark" aria-hidden="true">✓</div>
+    <div class="kicker">MESSAGE RECEIVED</div>
+    <h2 id="success-title">Enquiry submitted successfully!</h2>
+    <p>Thank you for your interest in the Pandiapada land. Your enquiry has been sent to the property owner. The owner will contact you soon.</p>
+    <p class="redirect-note">Taking you back to the homepage in a few seconds…</p>
+    <a class="btn" href="/">Back to Homepage</a>
+  </div>
+</div>
+<style>
+.success-overlay{position:fixed;inset:0;z-index:9999;background:rgba(10,28,21,.76);display:grid;place-items:center;padding:22px}
+.success-overlay[hidden]{display:none}
+.success-card{width:min(100%,520px);background:#fff;border-radius:24px;padding:42px 36px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.25)}
+.success-mark{width:64px;height:64px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;background:#e8f3e8;color:#1b4937;font-size:36px;font-weight:700}
+.success-card .kicker{color:#64805f;font-size:11px;font-weight:800;letter-spacing:2px}
+.success-card h2{font:500 clamp(27px,5vw,36px) Georgia,serif;color:#172a22;margin:12px 0}
+.success-card p{color:#637168;line-height:1.65}
+.success-card .redirect-note{font-size:13px;margin:20px 0}
+.success-card .btn{display:inline-flex;justify-content:center;text-decoration:none;margin-top:6px}
+</style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </div>
 </div>
