@@ -82,3 +82,12 @@ document.querySelectorAll('[data-document-request]').forEach(function(link){
   if(message&&!message.value.trim())message.value='I would like to know which property documents are available for review.';
  });
 });
+
+/* Add a glass-like translucent treatment to the sticky navbar after scrolling. */
+(function(){
+ const header=document.querySelector('header');
+ if(!header)return;
+ function updateHeader(){header.classList.toggle('is-scrolled',window.scrollY>24);}
+ updateHeader();
+ window.addEventListener('scroll',updateHeader,{passive:true});
+})();

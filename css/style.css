@@ -121,3 +121,8 @@ header{background:#fff;border-bottom:1px solid #e7eee7;position:sticky;top:0;z-i
 .dip-compose button .site-icon{width:20px;height:20px}
 .lightbox-close .site-icon{width:24px;height:24px}
 @media(max-width:650px){.site-icon{vertical-align:-.18em}.qicon .site-icon{width:25px;height:25px}}
+
+/* Translucent sticky navigation while scrolling */
+header{background:rgba(255,255,255,.97);transition:background .28s ease,backdrop-filter .28s ease,box-shadow .28s ease,border-color .28s ease}
+header.is-scrolled{background:rgba(255,255,255,.76);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border-bottom-color:rgba(210,225,211,.55);box-shadow:0 5px 24px rgba(15,45,25,.08)}
+@media(prefers-reduced-motion:reduce){header{transition:none}}
