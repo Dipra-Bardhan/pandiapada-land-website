@@ -74,3 +74,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lightbox.h
     });
   });
 })();
+
+/* Prefill enquiry when a buyer requests document details. */
+document.querySelectorAll('[data-document-request]').forEach(function(link){
+ link.addEventListener('click',function(){
+  const message=document.getElementById('buyer-message');
+  if(message&&!message.value.trim())message.value='I would like to know which property documents are available for review.';
+ });
+});
