@@ -139,14 +139,10 @@ header{background:#fff;border-bottom:1px solid #e7eee7;position:sticky;top:0;z-i
 document.getElementById('year').textContent=new Date().getFullYear();
 
 
-// Bhubaneswar-only news feed: fetch headlines, filter locally and refresh every 15 minutes.
+// Load Bhubaneswar headlines from our same-origin Cloudflare Worker API.
 (function(){
  const list=document.getElementById('bhubaneswar-news-list');
  if(!list)return;
- const query='Bhubaneswar when:7d';
- const rss='https://news.google.com/rss/search?q='+encodeURIComponent(query)+'&hl=en-IN&gl=IN&ceid=IN:en';
- const feedUrl='https://proxy.cors.dev/'+rss;
- const fallback='https://news.google.com/search?q=Bhubaneswar&hl=en-IN&gl=IN&ceid=IN%3Aen';
  function safeDate(value){
    const d=new Date(value);
    if(Number.isNaN(d.getTime()))return 'Recent update';
@@ -154,30 +150,24 @@ document.getElementById('year').textContent=new Date().getFullYear();
  }
  function render(items){
    list.replaceChildren();
-   if(!items.length){const p=document.createElement('div');p.className='news-status';p.textContent='No matching Bhubaneswar headlines found right now. Open the news search for the latest updates.';list.appendChild(p);return;}
+   if(!items.length){const p=document.createElement('div');p.className='news-status';p.textContent='No recent Bhubaneswar headlines are available right now. Check back shortly.';list.appendChild(p);return;}
    items.slice(0,8).forEach(item=>{
-     const a=document.createElement('a');a.className='news-item';a.href=item.link||fallback;a.target='_blank';a.rel='noopener noreferrer';
+     const a=document.createElement('a');a.className='news-item';a.href=item.link;a.target='_blank';a.rel='noopener noreferrer';
      const copy=document.createElement('span');copy.className='news-item-copy';
      const title=document.createElement('strong');title.textContent=item.title;
-     const meta=document.createElement('span');meta.className='news-meta';meta.textContent=(item.source||'Google News')+' · '+safeDate(item.date);
+     const meta=document.createElement('span');meta.className='news-meta';meta.textContent=(item.source||'News source')+' · '+safeDate(item.date);
      copy.append(title,meta);a.appendChild(copy);list.appendChild(a);
    });
  }
  async function load(){
    try{
-     const response=await fetch(feedUrl,{headers:{'Accept':'application/rss+xml, application/xml, text/xml'},cache:'no-store'});
-     if(!response.ok)throw new Error('News feed request failed');
-     const xml=new DOMParser().parseFromString(await response.text(),'text/xml');
-     if(xml.querySelector('parsererror'))throw new Error('Invalid news feed');
-     const items=Array.from(xml.querySelectorAll('item')).map(item=>{
-       const title=item.querySelector('title')?.textContent?.trim()||'';
-       const description=item.querySelector('description')?.textContent||'';
-       const source=item.querySelector('source')?.textContent?.trim()||title.split(' - ').pop()||'Google News';
-       return {title,description,source,date:item.querySelector('pubDate')?.textContent||'',link:item.querySelector('link')?.textContent?.trim()||''};
-     }).filter(item=>/bhubaneswar/i.test(item.title+' '+item.description));
-     render(items);
+     const response=await fetch('/api/news',{headers:{'Accept':'application/json'},cache:'no-store'});
+     if(!response.ok)throw new Error('News API request failed');
+     const data=await response.json();
+     if(!Array.isArray(data.items))throw new Error('Invalid news response');
+     render(data.items);
    }catch(error){
-     const p=document.createElement('div');p.className='news-status';p.textContent='Live headlines are temporarily unavailable. Use the link below to read the latest Bhubaneswar news.';list.replaceChildren(p);
+     const p=document.createElement('div');p.className='news-status';p.textContent='News updates are temporarily unavailable. Please try again shortly.';list.replaceChildren(p);
    }
  }
  load();
