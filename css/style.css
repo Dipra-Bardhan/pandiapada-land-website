@@ -126,3 +126,28 @@ header{background:#fff;border-bottom:1px solid #e7eee7;position:sticky;top:0;z-i
 header{background:rgba(255,255,255,.97);transition:background .28s ease,backdrop-filter .28s ease,box-shadow .28s ease,border-color .28s ease}
 header.is-scrolled{background:rgba(255,255,255,.76);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border-bottom-color:rgba(210,225,211,.55);box-shadow:0 5px 24px rgba(15,45,25,.08)}
 @media(prefers-reduced-motion:reduce){header{transition:none}}
+
+
+/* Lightweight visual refresh: calm, bright surfaces and restrained motion. */
+:root{--green:#07552d;--deep:#063c22;--ink:#14271c;--muted:#617066;--pale:#f2f8ef;--line:#e1eae0}
+html{scroll-padding-top:96px}
+body{background:#fcfdfb;color:var(--ink)}
+.nav{gap:clamp(12px,2vw,25px)}
+.brand strong{letter-spacing:-1.2px}
+.links{gap:clamp(12px,1.8vw,30px)}
+.herohead{padding:clamp(38px,5vw,64px) 0 32px;background:linear-gradient(180deg,#f4f9f1 0%,#fcfdfb 100%)}
+.herohead h1{max-width:1000px;margin-left:auto;margin-right:auto}
+.feature{gap:20px}
+.hero-photo{box-shadow:0 12px 34px rgba(19,54,29,.09)}
+.info-card,.property-card,.document-card,.faq-item{box-shadow:0 3px 14px rgba(19,54,29,.045)}
+.info-card{transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.info-card:hover{border-color:#b9d2b7;transform:translateY(-2px);box-shadow:0 8px 22px rgba(19,54,29,.07)}
+.quick a{background:#f4f8f1;border:1px solid #edf2e9;transition:background .2s ease,border-color .2s ease}
+.quick a:hover{background:#edf6e9;border-color:#d8e8d3}
+.cta{box-shadow:0 3px 9px rgba(7,85,45,.14);transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
+.cta:hover{transform:translateY(-1px);box-shadow:0 6px 15px rgba(7,85,45,.18)}
+.section{content-visibility:auto;contain-intrinsic-size:auto 650px}
+.gallery img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:950px){.brand{min-width:0}.links{gap:12px}.nav{flex-wrap:wrap}}
+@media(max-width:650px){html{scroll-padding-top:76px}.herohead{padding:34px 0 24px}.herohead p{font-size:16px}.feature{gap:14px}.hero-photo{height:360px}.photo-copy{left:20px;right:20px;bottom:20px}.photo-copy h2{font-size:32px}.info-card{padding:17px;min-height:96px}.section{content-visibility:visible;padding:52px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.info-card,.quick a,.cta{transition:none}}
