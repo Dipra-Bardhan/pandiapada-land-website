@@ -1,0 +1,76 @@
+document.getElementById('year').textContent=new Date().getFullYear();
+
+
+document.querySelectorAll('[data-site-visit]').forEach(function(link){link.addEventListener('click',function(){const message=document.getElementById('buyer-message');if(message&&!message.value.trim())message.value='I would like to arrange a site visit. Please let me know the available dates and times.';});});
+const form=document.getElementById('land-enquiry-form'),frame=document.getElementById('enquiry-response-frame'),phone=document.getElementById('buyer-phone'),phoneE164=document.getElementById('buyer-phone-e164');
+let sending=false;
+phone.addEventListener('input',function(){let d=this.value.replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);this.value=d.slice(0,10);this.setCustomValidity('');phoneE164.value='';});
+form.addEventListener('submit',function(e){
+ const status=document.getElementById('formStatus'),button=form.querySelector('button[type="submit"]'),captcha=form.querySelector('[name="cf-turnstile-response"]')?.value||'';
+ if(!captcha){e.preventDefault();status.textContent='Please complete the human verification before submitting.';return;}
+ if(!/^[6-9]\d{9}$/.test(phone.value)){e.preventDefault();phone.setCustomValidity('Enter a valid 10-digit Indian mobile number.');phone.reportValidity();return;}
+ phone.setCustomValidity('');phoneE164.value='+91'+phone.value;
+ if(sending){e.preventDefault();return;}sending=true;status.textContent='Sending your enquiry securely…';button.disabled=true;button.textContent='Sending…';
+});
+frame.addEventListener('load',function(){if(!sending)return;document.getElementById('enquiry-success').hidden=false;document.body.style.overflow='hidden';});
+
+const gallery=document.getElementById('property-gallery'),lightbox=document.getElementById('gallery-lightbox'),lightboxImage=document.getElementById('lightbox-image'),lightboxCaption=document.getElementById('lightbox-caption'),lightboxClose=document.getElementById('lightbox-close');
+function openGalleryPhoto(figure){const img=figure.querySelector('img');if(!img)return;lightboxImage.src=img.currentSrc||img.src;lightboxImage.alt=img.alt;const index=Array.from(gallery.querySelectorAll('figure')).indexOf(figure)+1;lightboxCaption.textContent='Property photograph '+index+' of 6';lightbox.hidden=false;document.body.style.overflow='hidden';lightboxClose.focus();}
+function closeGalleryPhoto(){lightbox.hidden=true;lightboxImage.removeAttribute('src');document.body.style.overflow='';}
+gallery.addEventListener('click',function(e){const figure=e.target.closest('figure');if(figure)openGalleryPhoto(figure);});
+gallery.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('figure')){e.preventDefault();openGalleryPhoto(e.target);}});
+lightboxClose.addEventListener('click',closeGalleryPhoto);
+lightbox.addEventListener('click',function(e){if(e.target===lightbox)closeGalleryPhoto();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lightbox.hidden)closeGalleryPhoto();});
+
+;
+
+(function(){
+ const launcher=document.getElementById('dip-launcher'),panel=document.getElementById('dip-window'),messages=document.getElementById('dip-messages'),form=document.getElementById('dip-form'),input=document.getElementById('dip-input');
+ if(!launcher||!panel||!messages||!form||!input)return;
+ function openChat(){panel.hidden=false;launcher.hidden=true;launcher.setAttribute('aria-expanded','true');input.focus();}
+ function closeChat(){panel.hidden=true;launcher.hidden=false;launcher.setAttribute('aria-expanded','false');launcher.focus();}
+ launcher.addEventListener('click',openChat);
+ document.getElementById('dip-minimise').addEventListener('click',closeChat);
+ document.getElementById('dip-close').addEventListener('click',closeChat);
+ function addMessage(text,who){const node=document.createElement('div');node.className='dip-message '+who;node.textContent=text;messages.appendChild(node);messages.scrollTop=messages.scrollHeight;}
+ function answer(topic){
+  const replies={
+   details:'The land measures 2,400 sq. ft. It is located at 6Q62+27F, Pandiapada, Khordha, Odisha 752054. The website lists the price as “Price on request.”',
+   location:'The supplied location is 6Q62+27F, Pandiapada, Odisha 752054. You can open the location in Google Maps here: https://www.google.com/maps/search/?api=1&query=6Q62%2B27F%2C%20Pandiapada%2C%20Odisha%20752054',
+   price:'The land price is available on request. Please use the enquiry form to contact the owner for the current price and further details.',
+   photos:'You can view all six property photographs in the Photo Gallery section. I can take you there now.',
+   nearby:'The website links to official Khordha district, NITI Aayog and PIB resources for regional context. It does not verify specific nearby projects or facilities. Please confirm local details independently.',
+   contact:'You can contact the owner using the enquiry form. Please share your name, 10-digit Indian mobile number and address at the Enquire section.'
+  };
+  if(topic==='photos'){location.hash='gallery';}
+  if(topic==='location'){window.open('https://www.google.com/maps/search/?api=1&query=6Q62%2B27F%2C%20Pandiapada%2C%20Odisha%20752054','_blank','noopener');}
+  if(topic==='contact'||topic==='price'){location.hash='enquire';}
+  addMessage(replies[topic]||'I can help with the land area, location, price enquiry, photographs or contacting the owner. Please choose one of the topics below.','bot');
+ }
+ document.getElementById('dip-quick').addEventListener('click',function(e){const button=e.target.closest('button[data-topic]');if(!button)return;addMessage(button.textContent.trim(),'user');answer(button.dataset.topic);});
+ form.addEventListener('submit',function(e){e.preventDefault();const value=input.value.trim();if(!value)return;addMessage(value,'user');input.value='';const q=value.toLowerCase();let topic='help';
+  if(/photo|picture|image|gallery/.test(q))topic='photos';
+  else if(/where|location|address|map|direction|route/.test(q))topic='location';
+  else if(/price|cost|rate|how much/.test(q))topic='price';
+  else if(/area|size|sq|plot|land detail|property/.test(q))topic='details';
+  else if(/near|project|development|facility|school|hospital|road/.test(q))topic='nearby';
+  else if(/contact|phone|owner|enquir|visit|call/.test(q))topic='contact';
+  if(topic==='help'){addMessage('I can answer questions using the information on this website. Try asking about the 2,400 sq. ft. land, its location, price enquiry or photographs. For anything not listed, please contact the owner through the enquiry form.','bot');}
+  else answer(topic);
+ });
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)closeChat();});
+})();
+
+;
+
+/* Keep only one Location Advantages accordion open at a time. */
+(function(){
+  const groups=document.querySelectorAll('.location-advantages details.location-accordion');
+  groups.forEach(function(item){
+    item.addEventListener('toggle',function(){
+      if(!item.open)return;
+      groups.forEach(function(other){if(other!==item)other.open=false;});
+    });
+  });
+})();
