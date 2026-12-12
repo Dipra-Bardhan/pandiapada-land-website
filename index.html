@@ -90,6 +90,38 @@ header{background:#fff;border-bottom:1px solid #e7eee7;position:sticky;top:0;z-i
 @media(max-width:650px){.dip-launcher{left:12px;bottom:12px}.dip-window{left:10px;bottom:78px;width:calc(100vw - 20px);height:min(540px,calc(100dvh - 100px));border-radius:18px}.dip-avatar{width:43px;height:43px;flex-basis:43px}}
 @media(prefers-reduced-motion:no-preference){.dip-window{animation:dip-in .18s ease-out}@keyframes dip-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}}
 
+
+/* Location advantages layout */
+.location-advantages-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start;gap:28px}
+.location-map-column{display:grid;gap:14px;min-width:0}
+.location-map{min-height:390px;box-shadow:0 8px 24px #193d1b0d}
+.location-map iframe{min-height:390px}
+.location-address{padding:22px}
+.location-address h3{font-size:24px}
+.location-advantages{min-width:0}
+.location-advantages-title{margin:0 0 15px;text-align:center;color:var(--deep);font:700 24px Georgia,serif}
+.location-accordion{margin:0 0 10px;border:1px solid #dce8dc;border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 3px 12px #193d1b08}
+.location-accordion summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px 17px;background:#f0f6ed;color:#123b27;font-weight:750;font-size:16px;cursor:pointer}
+.location-accordion summary::-webkit-details-marker{display:none}
+.location-accordion summary:focus-visible{outline:3px solid #8bc79b;outline-offset:-3px}
+.location-accordion-icon{width:30px;height:30px;display:grid;place-items:center;color:var(--green);font-size:22px;flex:0 0 30px}
+.location-plus{margin-left:auto;width:18px;height:18px;position:relative;flex:0 0 18px}
+.location-plus:before,.location-plus:after{content:"";position:absolute;left:2px;right:2px;top:8px;height:2px;background:var(--green);border-radius:2px}
+.location-plus:after{transform:rotate(90deg);transition:transform .18s}
+.location-accordion[open] .location-plus:after{transform:rotate(0)}
+.location-accordion-content{padding:12px 18px 15px;background:#fff}
+.location-accordion-content ul{margin:0;padding-left:20px}
+.location-accordion-content li{padding:4px 0;color:#425148;font-size:14px;line-height:1.5}
+.location-data-note{margin:13px 2px 0;color:#68766d;font-size:11px;line-height:1.5}
+.location-highlights{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:26px;padding:22px 16px;background:linear-gradient(110deg,#f1f8ed,#fff);border:1px solid #e2ecdf;border-radius:16px}
+.location-highlights>div{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:4px 10px;border-right:1px solid #d6e3d4}
+.location-highlights>div:last-child{border-right:0}
+.location-highlight-icon{grid-row:span 2;color:#278342;font-size:25px}
+.location-highlights strong{font-size:14px;color:#173b25}
+.location-highlights small{font-size:11px;color:#647168}
+@media(max-width:950px){.location-advantages-grid{grid-template-columns:1fr}.location-highlights{grid-template-columns:repeat(3,minmax(0,1fr))}.location-highlights>div:nth-child(3){border-right:0}}
+@media(max-width:650px){.location-map,.location-map iframe{min-height:290px}.location-advantages-title{font-size:22px}.location-accordion summary{padding:14px;font-size:14px}.location-accordion-content{padding:10px 14px}.location-accordion-content li{font-size:13px}.location-highlights{grid-template-columns:repeat(2,minmax(0,1fr));padding:15px 10px;gap:8px}.location-highlights>div{border-right:0;padding:8px 4px}.location-highlights>div:last-child{grid-column:1/-1}}
+
 </style>
 
 <script type="application/ld+json">
@@ -180,8 +212,80 @@ header{background:#fff;border-bottom:1px solid #e7eee7;position:sticky;top:0;z-i
 <article class="property-card"><span class="info-icon">⌖</span><h3>Property Location</h3><p>6Q62+27F, Pandiapada, Odisha 752054, India.</p></article>
 <article class="property-card"><span class="info-icon">₹</span><h3>Price</h3><p>Price on request. Contact the owner for details.</p></article>
 </div></div></section>
-<section class="section location" id="location"><div class="wrap"><div class="section-head"><span class="pill">Find the property</span><h2>Locate Pandiapada, Khordha</h2><p>Use the map to view the supplied property location. Confirm the exact plot boundaries and access during a site visit.</p></div>
-<div class="location-grid"><div class="map"><iframe title="Map showing land location in Pandiapada Odisha" loading="lazy" src="https://maps.google.com/maps?q=6Q62%2B27F%2C%20Pandiapada%2C%20Odisha%20752054&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe></div><div class="address"><span class="pill">Property address</span><h3>6Q62+27F, Pandiapada</h3><p>Khordha, Odisha 752054, India</p><p>For directions from Bhubaneswar or another starting point, use Google Maps to check the latest available route.</p><a class="cta" href="https://www.google.com/maps/search/?api=1&query=6Q62%2B27F%2C%20Pandiapada%2C%20Odisha%20752054" target="_blank" rel="noopener">Open in Google Maps ↗</a></div></div></div></section>
+<section class="section location" id="location">
+<div class="wrap">
+  <div class="section-head">
+    <span class="pill">⌖ Location</span>
+    <h2>Location Advantages of Pandiapada, Khordha</h2>
+    <p>Explore local education, healthcare, shopping and connectivity around the supplied property location.</p>
+  </div>
+  <div class="location-grid location-advantages-grid">
+    <div class="location-map-column">
+      <div class="map location-map"><iframe title="Map showing the land location at 6Q62+27F, Pandiapada, Khordha, Odisha" loading="lazy" src="https://maps.google.com/maps?q=6Q62%2B27F%2C%20Pandiapada%2C%20Odisha%20752054&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe></div>
+      <div class="address location-address">
+        <span class="pill">Property address</span>
+        <h3>6Q62+27F, Pandiapada</h3>
+        <p>Khordha, Odisha 752054, India</p>
+        <a class="cta" href="https://www.google.com/maps/search/?api=1&amp;query=6Q62%2B27F%2C%20Pandiapada%2C%20Odisha%20752054" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+      </div>
+    </div>
+    <div class="location-advantages">
+      <h3 class="location-advantages-title">Location Advantages</h3>
+      <details class="location-accordion" open>
+        <summary><span class="location-accordion-icon">▣</span> Shopping and Daily Needs <span class="location-plus" aria-hidden="true"></span></summary>
+        <div class="location-accordion-content">
+          <ul>
+            <li><strong>Local weekly market (haat):</strong> recorded within Pandiapada in Census village-directory data.</li>
+            <li><strong>White Berry Shop:</strong> listed in the Tamando / Dashabatia area, approximately 3.1 km in a third-party locality listing.</li>
+            <li><strong>Baliarsingh Market Complex:</strong> listed in Patrapada / Bijipur, approximately 3.4 km in the same locality listing.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="location-accordion">
+        <summary><span class="location-accordion-icon">⌂</span> Education and Healthcare <span class="location-plus" aria-hidden="true"></span></summary>
+        <div class="location-accordion-content">
+          <ul>
+            <li><strong>Bhubaneswar Polytechnic:</strong> listed around 0.5 km from the Pandiapada locality.</li>
+            <li><strong>BIIT Polytechnic:</strong> listed around 0.6–0.7 km from the locality.</li>
+            <li><strong>N.K. High School, Nanput:</strong> listed around 0.8 km from the locality.</li>
+            <li><strong>Kananbala Hospital:</strong> listed around 1.8 km in the Retang Road / Jhinkharada area.</li>
+            <li><strong>AIIMS Bhubaneswar:</strong> a major regional medical institution in Sijua / Patrapada; check the live map for the current driving route.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="location-accordion">
+        <summary><span class="location-accordion-icon">▤</span> Hotels and Stay <span class="location-plus" aria-hidden="true"></span></summary>
+        <div class="location-accordion-content">
+          <ul>
+            <li><strong>Manasingh Hotel:</strong> listed in Nandapur, approximately 0.3 km in a third-party locality listing.</li>
+            <li><strong>Kubera Bhaban:</strong> listed near Retang / Janla, approximately 0.4 km in the same listing.</li>
+            <li><strong>Nearby student accommodation:</strong> Bapi Boys Hostel is listed in the Retang–Pandiapada area.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="location-accordion">
+        <summary><span class="location-accordion-icon">⌖</span> Transport and Important Landmarks <span class="location-plus" aria-hidden="true"></span></summary>
+        <div class="location-accordion-content">
+          <ul>
+            <li><strong>Retang Railway Station:</strong> approximately 2.1 km in a straight line from the village area, based on locality reference data.</li>
+            <li><strong>Sarkantra Railway Halt:</strong> approximately 4.9 km in a straight line from the village area.</li>
+            <li><strong>National Highway and state highway access:</strong> Census village-directory records report both within 5 km of Pandiapada; check the live route from the plot.</li>
+            <li><strong>Khordha town:</strong> the nearest larger town services are available in the wider Khordha area.</li>
+          </ul>
+        </div>
+      </details>
+      <p class="location-data-note">Distances are approximate and are taken from publicly available locality listings or village-level records. They are not surveyed distances from the exact plot and may represent straight-line or locality distances rather than driving distances. Please verify current availability, routes and distances before visiting.</p>
+    </div>
+  </div>
+  <div class="location-highlights" aria-label="Location summary">
+    <div><span class="location-highlight-icon">⌖</span><strong>Pandiapada</strong><small>Khordha district</small></div>
+    <div><span class="location-highlight-icon">▤</span><strong>Rail access</strong><small>Retang station nearby</small></div>
+    <div><span class="location-highlight-icon">▣</span><strong>Local services</strong><small>Market and daily needs</small></div>
+    <div><span class="location-highlight-icon">⌂</span><strong>Education</strong><small>Institutions in the locality</small></div>
+    <div><span class="location-highlight-icon">✚</span><strong>Healthcare</strong><small>Facilities in the wider area</small></div>
+  </div>
+</div>
+</section>
 <section class="section" id="region"><div class="wrap"><div class="section-head"><span class="pill">Regional context</span><h2>Discover the wider Khordha region</h2><p>Explore official district and regional information. These links are for general context and do not imply that any facility or project is near or directly connected to this land.</p></div>
 <div class="property-grid"><article class="property-card"><h3>Khordha District</h3><p>Official district information, administration and public services.</p><p><a href="https://khordha.odisha.gov.in/" target="_blank" rel="noopener">Khordha District website ↗</a></p></article><article class="property-card"><h3>Regional Planning</h3><p>Review published regional planning and development information.</p><p><a href="https://www.niti.gov.in/" target="_blank" rel="noopener">NITI Aayog ↗</a></p></article><article class="property-card"><h3>Road &amp; Transport Updates</h3><p>Check official transport and infrastructure announcements.</p><p><a href="https://www.pib.gov.in/" target="_blank" rel="noopener">Press Information Bureau ↗</a></p></article></div></div></section>
 <section class="section" id="gallery"><div class="wrap"><div class="section-head"><span class="pill">Actual property photographs</span><h2>Take a closer look</h2><p>Photographs of the land parcel supplied by the owner.</p></div><div class="gallery" id="property-gallery"><figure tabindex="0" role="button" aria-label="Enlarge property photograph 1"><img src="pandiapada-land-for-sale-odisha-1.jpg" alt="Actual photograph 1 of the land parcel at Pandiapada, Khordha, Odisha" loading="lazy" decoding="async"></figure><figure tabindex="0" role="button" aria-label="Enlarge property photograph 2"><img src="pandiapada-land-for-sale-odisha-2.jpg" alt="Actual photograph 2 showing the Pandiapada land parcel and its surroundings" loading="lazy" decoding="async"></figure><figure tabindex="0" role="button" aria-label="Enlarge property photograph 3"><img src="pandiapada-land-for-sale-odisha-3.jpg" alt="Actual photograph 3 of the Pandiapada land parcel" loading="lazy" decoding="async"></figure><figure tabindex="0" role="button" aria-label="Enlarge property photograph 4"><img src="pandiapada-land-for-sale-odisha-4.webp" alt="Wide view of the Pandiapada land parcel and surrounding open field" loading="lazy" decoding="async"></figure><figure tabindex="0" role="button" aria-label="Enlarge property photograph 5"><img src="pandiapada-land-for-sale-odisha-5.webp" alt="View of cultivated field and green verge near the Pandiapada land parcel" loading="lazy" decoding="async"></figure><figure tabindex="0" role="button" aria-label="Enlarge property photograph 6"><img src="pandiapada-land-for-sale-odisha-6.webp" alt="View across the cultivated field near the Pandiapada land parcel" loading="lazy" decoding="async"></figure></div><div class="lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged property photograph" hidden><span class="lightbox-caption" id="lightbox-caption"></span><button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close enlarged photograph">×</button><img id="lightbox-image" alt=""></div></div></section>
