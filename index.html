@@ -130,6 +130,16 @@ header{background:#fff;border-bottom:1px solid #e7eee7;position:sticky;top:0;z-i
 .location-place-row strong:before{content:"";display:inline-block;width:clamp(20px,4vw,72px);border-bottom:2px dotted #aab9aa;margin:0 10px 4px 0}
 @media(max-width:650px){.location-place-row{font-size:13px;gap:8px}.location-place-row strong{min-width:82px;font-size:12px}.location-place-row strong:before{width:18px;margin-right:6px}}
 
+
+/* Keep the desktop navbar full-width; the news rail offset applies to page content, not the header. */
+@media(min-width:1251px){
+  header .wrap.nav{
+    width:min(1440px,calc(100% - 64px));
+    max-width:1440px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+}
 </style>
 
 <script type="application/ld+json">
