@@ -103,3 +103,21 @@ header{background:#fff;border-bottom:1px solid #e7eee7;position:sticky;top:0;z-i
 .documentation-cta{display:inline-flex;align-items:center;gap:12px}
 @media(max-width:950px){.documentation-layout{grid-template-columns:1fr}.documentation-assurance{padding:24px}.documentation-assurance ul{max-width:520px;margin:0 auto;width:100%}}
 @media(max-width:650px){.document-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}.document-card{padding:15px 10px}.document-card h3{font-size:14px}.document-card p{font-size:12px}.document-status{font-size:9px}.documentation-footer{align-items:stretch;flex-direction:column}.documentation-cta{justify-content:center}.documentation-assurance h3{font-size:22px}}
+
+/* Consistent semantic SVG icon system */
+.icon-library{position:absolute;width:0;height:0;overflow:hidden}
+.site-icon{display:inline-block;width:1.15em;height:1.15em;flex:0 0 auto;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pill .site-icon{width:15px;height:15px;margin-right:5px}
+.cta .site-icon{width:17px;height:17px}
+.arrow .site-icon{width:20px;height:20px;stroke-width:2}
+.info-icon .site-icon{width:25px;height:25px}
+.qicon .site-icon{width:28px;height:28px}
+.location-accordion-icon .site-icon{width:22px;height:22px}
+.location-highlight-icon .site-icon{width:25px;height:25px}
+.document-icon .site-icon{width:31px;height:31px;stroke-width:1.7}
+.documentation-shield .site-icon{width:44px;height:44px;stroke-width:1.9}
+.dip-avatar .site-icon{width:29px;height:29px;stroke-width:1.8}
+.dip-quick button .site-icon{width:17px;height:17px;vertical-align:-.25em;margin-right:6px}
+.dip-compose button .site-icon{width:20px;height:20px}
+.lightbox-close .site-icon{width:24px;height:24px}
+@media(max-width:650px){.site-icon{vertical-align:-.18em}.qicon .site-icon{width:25px;height:25px}}
