@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pandiapada-land-website.dipra02000.workers.dev/sitemap.xml
+Sitemap: https://pandiapada-land-website.landinpadiapada.workers.dev/sitemap.xml
