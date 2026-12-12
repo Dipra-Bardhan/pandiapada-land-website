@@ -62,6 +62,33 @@ header{background:#fff;border-bottom:1px solid #e7eee7;position:sticky;top:0;z-i
 
 @media(max-width:950px){.wrap{width:calc(100% - 36px)}.links{gap:15px}.brand{min-width:unset}.brand strong{font-size:27px}.feature{grid-template-columns:1fr}.hero-photo{height:360px}.quick{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.nav{padding:12px 0;flex-wrap:wrap}.links{order:3;width:100%;overflow:auto;padding:8px 0}.links a{white-space:nowrap;font-size:13px}.nav>.cta{padding:10px 13px;font-size:13px}.logo{width:42px}.brand strong{font-size:23px}.brand small{font-size:11px}.herohead{padding:35px 0 22px}.herohead p{font-size:16px}.feature{padding-top:0}.hero-photo{height:330px}.photo-copy{left:18px;bottom:18px}.photo-copy h2{font-size:30px}.info-card{padding:17px;min-height:100px}.info-card h3{font-size:18px}.info-card p{font-size:13px}.quick{gap:10px}.quick a{padding:14px;gap:10px;min-height:100px}.quick strong{font-size:16px}.quick small{font-size:12px}.qicon{font-size:26px!important}.bandin{flex-direction:column;text-align:center;gap:14px}.property-grid,.location-grid,.enquiry-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gallery figure{aspect-ratio:4/3}.lightbox{padding:70px 12px 20px}.lightbox-close{top:12px;right:12px}.lightbox-caption{top:27px;left:12px}.section{padding:52px 0}.section-head h2{font-size:31px}}
+
+/* DIP property assistant */
+.dip-launcher{position:fixed;left:22px;bottom:22px;z-index:80;display:flex;align-items:center;gap:11px;border:0;border-radius:18px;background:#063c22;color:#fff;padding:10px 16px 10px 10px;box-shadow:0 8px 28px #061b0c44;cursor:pointer;font:inherit;text-align:left}
+.dip-avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#e9fff3,#70d7a2 52%,#08743d);border:2px solid #fff;color:#063c22;font-size:27px;flex:0 0 48px}
+.dip-launcher strong{display:block;font-size:15px}.dip-launcher small{display:block;color:#d8eee0;font-size:12px}
+.dip-window{position:fixed;left:22px;bottom:94px;width:min(390px,calc(100vw - 28px));height:min(560px,calc(100vh - 130px));z-index:81;background:#fff;border:1px solid #dce8dc;border-radius:22px;box-shadow:0 18px 55px #061b0c38;display:flex;flex-direction:column;overflow:hidden}
+.dip-window[hidden],.dip-launcher[hidden]{display:none}
+.dip-head{display:flex;align-items:center;gap:12px;padding:15px 17px;background:linear-gradient(120deg,#063c22,#07552d);color:#fff}
+.dip-head .dip-avatar{width:48px;height:48px;flex-basis:48px}
+.dip-head-copy{flex:1;min-width:0}.dip-head-copy strong{display:block;font-size:20px;line-height:1.2}.dip-head-copy small{font-size:12px;color:#e1f1e6}
+.dip-online{display:inline-block;width:8px;height:8px;background:#26d477;border-radius:50%;margin-right:5px}
+.dip-head button{border:0;background:transparent;color:#fff;font-size:25px;cursor:pointer;padding:3px 6px}
+.dip-messages{padding:17px;flex:1;overflow:auto;background:linear-gradient(#f9fcf8,#f1f7ef);display:flex;flex-direction:column;gap:12px}
+.dip-message{max-width:90%;padding:12px 14px;border-radius:15px;font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.dip-message.bot{align-self:flex-start;background:#fff;border:1px solid #e1eae0;color:#17271c;border-bottom-left-radius:5px}
+.dip-message.user{align-self:flex-end;background:#07552d;color:#fff;border-bottom-right-radius:5px}
+.dip-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+.dip-quick button{border:1px solid #dce8dc;border-radius:12px;background:#fff;color:#123b27;padding:10px 8px;font:600 12px Arial,sans-serif;cursor:pointer;text-align:left;min-height:42px}
+.dip-quick button:hover{border-color:#16864a;background:#f3faf1}
+.dip-compose{display:flex;gap:8px;padding:12px;border-top:1px solid #e5ece4;background:#fff}
+.dip-compose input{min-width:0;flex:1;border:1px solid #dce5dc;border-radius:12px;padding:12px;font:14px Arial,sans-serif;outline:none}
+.dip-compose input:focus{border-color:#16864a;box-shadow:0 0 0 2px #16864a22}
+.dip-compose button{width:46px;border:0;border-radius:12px;background:#063c22;color:#fff;font-size:20px;cursor:pointer}
+.dip-footnote{font-size:10px;color:#718075;text-align:center;padding:0 12px 9px;background:#fff}
+@media(max-width:650px){.dip-launcher{left:12px;bottom:12px}.dip-window{left:10px;bottom:78px;width:calc(100vw - 20px);height:min(540px,calc(100dvh - 100px));border-radius:18px}.dip-avatar{width:43px;height:43px;flex-basis:43px}}
+@media(prefers-reduced-motion:no-preference){.dip-window{animation:dip-in .18s ease-out}@keyframes dip-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}}
+
 </style>
 </head>
 <body>
@@ -193,6 +220,67 @@ gallery.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')
 lightboxClose.addEventListener('click',closeGalleryPhoto);
 lightbox.addEventListener('click',function(e){if(e.target===lightbox)closeGalleryPhoto();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lightbox.hidden)closeGalleryPhoto();});
+</script>
+
+<div id="dip-assistant" aria-live="polite">
+  <button class="dip-launcher" id="dip-launcher" type="button" aria-controls="dip-window" aria-expanded="false">
+    <span class="dip-avatar" aria-hidden="true">🤖</span><span><strong>Chat with DIP</strong><small>Ask about the land</small></span>
+  </button>
+  <section class="dip-window" id="dip-window" role="dialog" aria-label="DIP property assistant" hidden>
+    <div class="dip-head"><span class="dip-avatar" aria-hidden="true">🤖</span><span class="dip-head-copy"><strong>DIP</strong><small>THE BARDHAN'S Assistant<br><span class="dip-online"></span>Online · Property Enquiry Bot</small></span><button id="dip-minimise" type="button" aria-label="Minimise chat">−</button><button id="dip-close" type="button" aria-label="Close chat">×</button></div>
+    <div class="dip-messages" id="dip-messages">
+      <div class="dip-message bot">Hello! 👋<br>I'm DIP, your property assistant for THE BARDHAN'S.<br>How can I help you today?</div>
+      <div class="dip-quick" id="dip-quick">
+        <button type="button" data-topic="details">▱ &nbsp; Land Details</button>
+        <button type="button" data-topic="location">⌖ &nbsp; Location &amp; Directions</button>
+        <button type="button" data-topic="price">₹ &nbsp; Price &amp; Enquiry</button>
+        <button type="button" data-topic="photos">▧ &nbsp; View Photographs</button>
+        <button type="button" data-topic="nearby">⌂ &nbsp; Nearby Development</button>
+        <button type="button" data-topic="contact">✉ &nbsp; Contact the Owner</button>
+      </div>
+    </div>
+    <form class="dip-compose" id="dip-form"><input id="dip-input" type="text" maxlength="500" autocomplete="off" placeholder="Type your message..." aria-label="Type your message"><button type="submit" aria-label="Send message">➤</button></form>
+    <div class="dip-footnote">DIP provides information published on this website.</div>
+  </section>
+</div>
+
+<script>
+(function(){
+ const launcher=document.getElementById('dip-launcher'),panel=document.getElementById('dip-window'),messages=document.getElementById('dip-messages'),form=document.getElementById('dip-form'),input=document.getElementById('dip-input');
+ if(!launcher||!panel||!messages||!form||!input)return;
+ function openChat(){panel.hidden=false;launcher.hidden=true;launcher.setAttribute('aria-expanded','true');input.focus();}
+ function closeChat(){panel.hidden=true;launcher.hidden=false;launcher.setAttribute('aria-expanded','false');launcher.focus();}
+ launcher.addEventListener('click',openChat);
+ document.getElementById('dip-minimise').addEventListener('click',closeChat);
+ document.getElementById('dip-close').addEventListener('click',closeChat);
+ function addMessage(text,who){const node=document.createElement('div');node.className='dip-message '+who;node.textContent=text;messages.appendChild(node);messages.scrollTop=messages.scrollHeight;}
+ function answer(topic){
+  const replies={
+   details:'The property is one land parcel measuring 2,400 sq. ft. It is located at 6Q62+27F, Pandiapada, Khordha, Odisha 752054. The website lists the price as “Price on request.”',
+   location:'The supplied location is 6Q62+27F, Pandiapada, Odisha 752054. You can open the location in Google Maps here: https://www.google.com/maps/search/?api=1&query=6Q62%2B27F%2C%20Pandiapada%2C%20Odisha%20752054',
+   price:'The land price is available on request. Please use the enquiry form to contact the owner for the current price and further details.',
+   photos:'You can view all six property photographs in the Photo Gallery section. I can take you there now.',
+   nearby:'The website links to official Khordha district, NITI Aayog and PIB resources for regional context. It does not verify specific nearby projects or facilities. Please confirm local details independently.',
+   contact:'You can contact the owner using the enquiry form. Please share your name, 10-digit Indian mobile number and address at the Enquire section.'
+  };
+  if(topic==='photos'){location.hash='gallery';}
+  if(topic==='location'){window.open('https://www.google.com/maps/search/?api=1&query=6Q62%2B27F%2C%20Pandiapada%2C%20Odisha%20752054','_blank','noopener');}
+  if(topic==='contact'||topic==='price'){location.hash='enquire';}
+  addMessage(replies[topic]||'I can help with the land area, location, price enquiry, photographs or contacting the owner. Please choose one of the topics below.','bot');
+ }
+ document.getElementById('dip-quick').addEventListener('click',function(e){const button=e.target.closest('button[data-topic]');if(!button)return;addMessage(button.textContent.trim(),'user');answer(button.dataset.topic);});
+ form.addEventListener('submit',function(e){e.preventDefault();const value=input.value.trim();if(!value)return;addMessage(value,'user');input.value='';const q=value.toLowerCase();let topic='help';
+  if(/photo|picture|image|gallery/.test(q))topic='photos';
+  else if(/where|location|address|map|direction|route/.test(q))topic='location';
+  else if(/price|cost|rate|how much/.test(q))topic='price';
+  else if(/area|size|sq|plot|land detail|property/.test(q))topic='details';
+  else if(/near|project|development|facility|school|hospital|road/.test(q))topic='nearby';
+  else if(/contact|phone|owner|enquir|visit|call/.test(q))topic='contact';
+  if(topic==='help'){addMessage('I can answer questions using the information on this website. Try asking about the 2,400 sq. ft. land, its location, price enquiry or photographs. For anything not listed, please contact the owner through the enquiry form.','bot');}
+  else answer(topic);
+ });
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)closeChat();});
+})();
 </script>
 </body>
 </html>
