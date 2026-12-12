@@ -233,7 +233,7 @@ header{background:#fff;border-bottom:1px solid #e7eee7;position:sticky;top:0;z-i
     </div>
     <div class="location-advantages">
       <h3 class="location-advantages-title">Location Advantages</h3>
-      <details class="location-accordion" open>
+      <details class="location-accordion" name="location-advantages" open>
         <summary><span class="location-accordion-icon">▣</span> Shopping and Daily Needs <span class="location-plus" aria-hidden="true"></span></summary>
         <div class="location-accordion-content">
           <div class="location-place-list">
@@ -243,7 +243,7 @@ header{background:#fff;border-bottom:1px solid #e7eee7;position:sticky;top:0;z-i
           </div>
         </div>
       </details>
-      <details class="location-accordion">
+      <details class="location-accordion" name="location-advantages">
         <summary><span class="location-accordion-icon">⌂</span> Education and Healthcare <span class="location-plus" aria-hidden="true"></span></summary>
         <div class="location-accordion-content">
           <div class="location-place-list">
@@ -255,7 +255,7 @@ header{background:#fff;border-bottom:1px solid #e7eee7;position:sticky;top:0;z-i
           </div>
         </div>
       </details>
-      <details class="location-accordion">
+      <details class="location-accordion" name="location-advantages">
         <summary><span class="location-accordion-icon">▤</span> Hotels and Stay <span class="location-plus" aria-hidden="true"></span></summary>
         <div class="location-accordion-content">
           <div class="location-place-list">
@@ -265,7 +265,7 @@ header{background:#fff;border-bottom:1px solid #e7eee7;position:sticky;top:0;z-i
           </div>
         </div>
       </details>
-      <details class="location-accordion">
+      <details class="location-accordion" name="location-advantages">
         <summary><span class="location-accordion-icon">⌖</span> Transport and Important Landmarks <span class="location-plus" aria-hidden="true"></span></summary>
         <div class="location-accordion-content">
           <div class="location-place-list">
@@ -428,5 +428,19 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lightbox.h
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)closeChat();});
 })();
 </script>
+
+<script>
+/* Keep only one Location Advantages accordion open at a time. */
+(function(){
+  const groups=document.querySelectorAll('.location-advantages details.location-accordion');
+  groups.forEach(function(item){
+    item.addEventListener('toggle',function(){
+      if(!item.open)return;
+      groups.forEach(function(other){if(other!==item)other.open=false;});
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
