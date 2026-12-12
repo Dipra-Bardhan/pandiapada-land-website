@@ -1,6 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://pandiapada-land-website.dipra02000.workers.dev/</loc>
+    <loc>https://pandiapada-land-website.landinpadiapada.workers.dev/</loc>
+    <image:image>
+      <image:loc>https://pandiapada-land-website.landinpadiapada.workers.dev/pandiapada-land-for-sale-odisha-1.jpg</image:loc>
+      <image:title>Land parcel for sale in Pandiapada, Khordha, Odisha</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pandiapada-land-website.landinpadiapada.workers.dev/pandiapada-land-for-sale-odisha-2.jpg</image:loc>
+      <image:title>Property photograph 2 – Pandiapada land parcel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pandiapada-land-website.landinpadiapada.workers.dev/pandiapada-land-for-sale-odisha-3.jpg</image:loc>
+      <image:title>Property photograph 3 – Pandiapada land parcel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pandiapada-land-website.landinpadiapada.workers.dev/pandiapada-land-for-sale-odisha-4.webp</image:loc>
+      <image:title>Property photograph 4 – Pandiapada land parcel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pandiapada-land-website.landinpadiapada.workers.dev/pandiapada-land-for-sale-odisha-5.webp</image:loc>
+      <image:title>Property photograph 5 – Pandiapada land parcel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://pandiapada-land-website.landinpadiapada.workers.dev/pandiapada-land-for-sale-odisha-6.webp</image:loc>
+      <image:title>Property photograph 6 – Pandiapada land parcel</image:title>
+    </image:image>
   </url>
 </urlset>
