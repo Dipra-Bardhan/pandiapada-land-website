@@ -378,3 +378,39 @@ header{position:fixed;inset:0 0 auto;z-index:100}
  header .nav{flex-wrap:nowrap}
  header .links{display:flex;position:static;order:initial;width:auto;padding:0;border:0;background:transparent;box-shadow:none;backdrop-filter:none}
 }
+
+
+/* Clear, consistent section treatments matching the Location design */
+#region,#gallery,#enquire{
+ position:relative;
+ background:
+  radial-gradient(ellipse at 0% 0%,rgba(222,191,118,.16),transparent 38%),
+  radial-gradient(ellipse at 100% 100%,rgba(41,112,70,.08),transparent 42%),
+  linear-gradient(140deg,#edf5e9 0%,#f9fbf7 54%,#f1f6ed 100%);
+}
+#region .section-head .pill,
+#gallery .section-head .pill,
+#enquire>.wrap>div:first-child>.pill{
+ background:linear-gradient(120deg,#fff8e8,#f0f6e9);
+ color:#604b1c;
+ border:1px solid #e2d2a5;
+ box-shadow:0 5px 15px rgba(109,86,32,.08);
+}
+#region .section-head h2,
+#gallery .section-head h2,
+#enquire>.wrap>div:first-child>h2{
+ color:#103d2a;
+ text-shadow:0 1px 0 rgba(255,255,255,.8);
+}
+#region .section-head p,
+#gallery .section-head p,
+#enquire>.wrap>div:first-child>p{
+ color:#52675a;
+}
+#region .document-grid,
+#gallery .gallery,
+#enquire .formbox{
+ filter:drop-shadow(0 8px 16px rgba(16,61,42,.055));
+}
+#gallery .gallery figure{border-color:rgba(255,255,255,.96)}
+#enquire .formbox{background:linear-gradient(145deg,#fff 0%,#f8fbf5 100%)}
