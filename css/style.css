@@ -440,3 +440,16 @@ header{position:fixed;inset:0 0 auto;z-index:100}
 @media(max-width:1100px){.brand{min-width:230px;gap:10px}.brand .logo{width:54px;height:54px;flex-basis:54px}.brand strong{font-size:22px}}
 @media(max-width:950px){.brand{min-width:0;gap:9px}.brand .logo{width:49px;height:49px;flex-basis:49px}.brand strong{font-size:clamp(17px,3vw,22px)}}
 @media(max-width:650px){.brand{gap:7px}.brand .logo{width:39px;height:39px;flex-basis:39px}.brand strong{font-size:17px;letter-spacing:-.035em}}
+
+
+/* Restore the approved B monogram and wordmark lockup */
+.brand{display:flex;align-items:center;gap:13px;min-width:0;text-decoration:none}
+.brand .logo{display:block;width:76px;height:76px;flex:0 0 76px;overflow:visible;filter:none}
+.brand-divider{display:block;width:1px;height:62px;flex:0 0 1px;background:#092b50;opacity:.9}
+.brand-word{display:flex;align-items:center;min-width:0}
+.brand strong{position:relative;display:inline-block;padding-bottom:10px;font-family:"Playfair Display",Georgia,serif;font-size:clamp(23px,2.25vw,33px);font-weight:800;line-height:1.08;letter-spacing:-.035em;color:#092b50;white-space:nowrap}
+.brand strong:after{content:"";position:absolute;left:4%;right:4%;bottom:0;height:4px;border-radius:50%;background:linear-gradient(90deg,transparent 0%,#c99a32 14%,#e3b947 50%,#c99a32 86%,transparent 100%);transform:skewX(-12deg)}
+.brand small{display:none}
+@media(max-width:1100px){.brand{gap:10px}.brand .logo{width:64px;height:64px;flex-basis:64px}.brand-divider{height:54px}.brand strong{font-size:24px}}
+@media(max-width:950px){.brand{gap:9px}.brand .logo{width:58px;height:58px;flex-basis:58px}.brand-divider{height:50px}.brand strong{font-size:clamp(19px,3vw,25px)}}
+@media(max-width:650px){.brand{gap:7px}.brand .logo{width:46px;height:46px;flex-basis:46px}.brand-divider{height:40px}.brand strong{font-size:clamp(15px,4vw,19px);padding-bottom:7px}.brand strong:after{height:3px}}
