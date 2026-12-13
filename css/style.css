@@ -340,3 +340,41 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Fixed desktop navigation + compact tablet/mobile brand bar */
+body{padding-top:86px}
+header{position:fixed;inset:0 0 auto;z-index:100}
+.nav{position:relative}
+.nav-toggle{display:none}
+@media(max-width:950px){
+ body{padding-top:70px}
+ header .nav{min-height:70px;justify-content:space-between;flex-wrap:nowrap;padding:8px 0}
+ .nav-toggle{display:flex;flex:0 0 44px;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1px solid #d9e5d7;border-radius:14px;background:linear-gradient(145deg,#fff,#f0f6ec);box-shadow:0 5px 15px rgba(8,55,32,.09);cursor:pointer}
+ .nav-toggle span{display:block;width:19px;height:2px;border-radius:2px;background:#125536;transition:transform .22s,opacity .22s}
+ .nav.menu-open .nav-toggle span:first-child{transform:translateY(7px) rotate(45deg)}
+ .nav.menu-open .nav-toggle span:nth-child(2){opacity:0}
+ .nav.menu-open .nav-toggle span:last-child{transform:translateY(-7px) rotate(-45deg)}
+ .nav>.cta{display:none}
+ .nav .links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:105;order:initial;width:100%;padding:12px;flex-direction:column;align-items:stretch;gap:4px;border:1px solid #dce8da;border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 20px 44px rgba(7,45,28,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+ .nav.menu-open .links{display:flex}
+ .nav .links a{display:flex;align-items:center;min-height:44px;padding:10px 13px;border-radius:10px;font-size:14px;color:#244a35}
+ .nav .links a:after{display:none}
+ .nav .links a:hover,.nav .links a:focus-visible{background:linear-gradient(100deg,#f1f7ed,#fff8e8);color:#0c5837}
+ .brand{margin:0;min-width:0}
+}
+@media(max-width:650px){
+ body{padding-top:64px}
+ header .nav{min-height:64px;padding:7px 0}
+ .brand{gap:8px}
+ .logo{width:40px;height:40px}
+ .brand strong{font-size:19px}
+ .brand small{font-size:8px}
+ .nav-toggle{width:42px;height:42px;flex-basis:42px}
+}
+@media(min-width:951px){
+ body{padding-top:86px}
+ .nav-toggle{display:none}
+ header .nav{flex-wrap:nowrap}
+ header .links{display:flex;position:static;order:initial;width:auto;padding:0;border:0;background:transparent;box-shadow:none;backdrop-filter:none}
+}
