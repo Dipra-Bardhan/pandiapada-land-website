@@ -15,6 +15,8 @@ form.addEventListener('submit',function(e){
 frame.addEventListener('load',function(){if(!sending)return;document.getElementById('enquiry-success').hidden=false;document.body.style.overflow='hidden';});
 
 const gallery=document.getElementById('property-gallery'),lightbox=document.getElementById('gallery-lightbox'),lightboxImage=document.getElementById('lightbox-image'),lightboxCaption=document.getElementById('lightbox-caption'),lightboxClose=document.getElementById('lightbox-close');
+// Keep the lightbox directly under body so fixed positioning always covers the full viewport.
+document.body.appendChild(lightbox);
 function openGalleryPhoto(figure){const img=figure.querySelector('img');if(!img)return;lightboxImage.src=img.currentSrc||img.src;lightboxImage.alt=img.alt;const index=Array.from(gallery.querySelectorAll('figure')).indexOf(figure)+1;lightboxCaption.textContent='Property photograph '+index+' of 6';lightbox.hidden=false;document.body.style.overflow='hidden';lightboxClose.focus();}
 function closeGalleryPhoto(){lightbox.hidden=true;lightboxImage.removeAttribute('src');document.body.style.overflow='';}
 gallery.addEventListener('click',function(e){const figure=e.target.closest('figure');if(figure)openGalleryPhoto(figure);});
