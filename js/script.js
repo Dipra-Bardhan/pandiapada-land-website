@@ -91,3 +91,37 @@ document.querySelectorAll('[data-document-request]').forEach(function(link){
  updateHeader();
  window.addEventListener('scroll',updateHeader,{passive:true});
 })();
+
+
+/* Responsive fixed-header hamburger navigation */
+(function(){
+ const nav=document.querySelector('.nav');
+ const toggle=document.querySelector('.nav-toggle');
+ const links=document.getElementById('site-navigation');
+ if(!nav||!toggle||!links)return;
+ function closeMenu(){
+  nav.classList.remove('menu-open');
+  toggle.setAttribute('aria-expanded','false');
+  toggle.setAttribute('aria-label','Open navigation menu');
+ }
+ toggle.addEventListener('click',function(){
+  const opening=toggle.getAttribute('aria-expanded')!=='true';
+  nav.classList.toggle('menu-open',opening);
+  toggle.setAttribute('aria-expanded',String(opening));
+  toggle.setAttribute('aria-label',opening?'Close navigation menu':'Open navigation menu');
+ });
+ links.addEventListener('click',function(event){
+  if(event.target.closest('a'))closeMenu();
+ });
+ document.addEventListener('keydown',function(event){
+  if(event.key==='Escape'&&nav.classList.contains('menu-open')){
+   closeMenu();toggle.focus();
+  }
+ });
+ window.addEventListener('resize',function(){
+  if(window.innerWidth>950)closeMenu();
+ });
+ document.addEventListener('click',function(event){
+  if(nav.classList.contains('menu-open')&&!nav.contains(event.target))closeMenu();
+ });
+})();
