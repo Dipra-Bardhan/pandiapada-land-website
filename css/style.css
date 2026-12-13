@@ -453,12 +453,3 @@ header{position:fixed;inset:0 0 auto;z-index:100}
 @media(max-width:1100px){.brand{gap:10px}.brand .logo{width:64px;height:64px;flex-basis:64px}.brand-divider{height:54px}.brand strong{font-size:24px}}
 @media(max-width:950px){.brand{gap:9px}.brand .logo{width:58px;height:58px;flex-basis:58px}.brand-divider{height:50px}.brand strong{font-size:clamp(19px,3vw,25px)}}
 @media(max-width:650px){.brand{gap:7px}.brand .logo{width:46px;height:46px;flex-basis:46px}.brand-divider{height:40px}.brand strong{font-size:clamp(15px,4vw,19px);padding-bottom:7px}.brand strong:after{height:3px}}
-
-
-/* Use the original approved SVG artwork without recreating its shapes */
-.brand{display:flex;align-items:center;justify-content:flex-start;gap:0;min-width:0;flex:0 1 auto}
-.brand .brand-logo{display:block;width:auto;height:82px;max-width:min(100%,560px);object-fit:contain;object-position:left center;filter:none}
-.brand:focus-visible{outline:2px solid #c99a32;outline-offset:5px;border-radius:4px}
-@media(max-width:1100px){.brand .brand-logo{height:70px;max-width:430px}}
-@media(max-width:950px){.brand .brand-logo{height:58px;max-width:360px}}
-@media(max-width:650px){.brand .brand-logo{height:48px;max-width:260px}}
