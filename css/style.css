@@ -469,3 +469,12 @@ header{position:fixed;inset:0 0 auto;z-index:100}
 @media(max-width:1100px){.brand{width:310px;min-width:310px;max-width:42vw}.brand img.brand-artwork{height:66px}}
 @media(max-width:950px){.brand{width:290px;min-width:0;max-width:calc(100% - 60px);flex:1}.brand img.brand-artwork{height:58px}}
 @media(max-width:650px){.brand{width:250px;max-width:calc(100% - 55px)}.brand img.brand-artwork{height:50px}}
+
+
+/* Gallery lightbox: full-viewport overlay with the complete photo visible */
+#gallery-lightbox.lightbox{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;box-sizing:border-box;display:grid;place-items:center;padding:76px 24px 24px;overflow:auto;z-index:9999}
+#gallery-lightbox.lightbox[hidden]{display:none}
+#gallery-lightbox.lightbox img{display:block;width:auto;height:auto;max-width:calc(100vw - 48px);max-height:calc(100dvh - 120px);object-fit:contain;margin:auto}
+#gallery-lightbox .lightbox-caption{top:26px;left:24px}
+#gallery-lightbox .lightbox-close{top:14px;right:18px}
+@media(max-width:650px){#gallery-lightbox.lightbox{padding:72px 12px 18px}#gallery-lightbox.lightbox img{max-width:calc(100vw - 24px);max-height:calc(100dvh - 110px)}#gallery-lightbox .lightbox-caption{left:12px;top:25px}}
