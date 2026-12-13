@@ -414,3 +414,19 @@ header{position:fixed;inset:0 0 auto;z-index:100}
 }
 #gallery .gallery figure{border-color:rgba(255,255,255,.96)}
 #enquire .formbox{background:linear-gradient(145deg,#fff 0%,#f8fbf5 100%)}
+
+
+/* Buyer information label contrast fix */
+#faq .section-head .pill{
+  color:#5b4516;
+  background:linear-gradient(135deg,#fff4d6 0%,#f6e5b5 100%);
+  border:1px solid #d7b96b;
+  box-shadow:0 4px 12px rgba(109,86,32,.12);
+  font-weight:800;
+  text-shadow:none;
+}
+#faq .section-head h2{color:#103d2a}
+#faq .section-head p{color:#52675a}
+#faq .faq-item{border-color:#dce7d9}
+#faq .faq-item summary{color:#153e2b}
+#faq .faq-item summary:after{color:#98701d}
