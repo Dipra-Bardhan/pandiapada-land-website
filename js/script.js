@@ -29,6 +29,7 @@ window.addEventListener('message',function(event){
  const status=document.getElementById('formStatus'),button=form.querySelector('button[type="submit"]');
  button.disabled=false;button.textContent='Submit Enquiry';
  status.textContent=data.message||(data.ok?'Enquiry received.':'Submission failed. Please try again.');
+ if(!data.ok&&window.turnstile)window.turnstile.reset();
  if(data.ok){
   document.getElementById('enquiry-success').hidden=false;
   document.body.style.overflow='hidden';
