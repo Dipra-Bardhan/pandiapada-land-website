@@ -51,7 +51,11 @@ function doPost(e) {
       clean_(p["utm-term"], 200), "New"
     ];
     sheet.appendRow(row);
-    notify_(props.getProperty("NOTIFY_EMAILS"), row);
+    try {
+      notify_(props.getProperty("NOTIFY_EMAILS"), row);
+    } catch (mailError) {
+      console.error("Lead saved but notification failed: " + mailError);
+    }
     return response_(true, "Thank you. Your enquiry has been received. The property owner will contact you.");
   } catch (err) {
     console.error(err);
