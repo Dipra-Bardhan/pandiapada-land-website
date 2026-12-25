@@ -1,5 +1,14 @@
 document.getElementById('year').textContent=new Date().getFullYear();
 
+// Capture campaign attribution without using cookies or third-party trackers.
+(function(){
+ const params=new URLSearchParams(window.location.search);
+ const map={'utm-source':'utm_source','utm-medium':'utm_medium','utm-campaign':'utm_campaign','utm-content':'utm_content','utm-term':'utm_term'};
+ Object.keys(map).forEach(function(id){const el=document.getElementById(id);if(el)el.value=(params.get(map[id])||'').slice(0,200);});
+ const landing=document.getElementById('landing-page');if(landing)landing.value=window.location.href.slice(0,1000);
+ const source=document.getElementById('lead-source');if(source)source.value=params.get('utm_source')?'campaign':'website';
+})();
+
 
 document.querySelectorAll('[data-site-visit]').forEach(function(link){link.addEventListener('click',function(){const message=document.getElementById('buyer-message');if(message&&!message.value.trim())message.value='I would like to arrange a site visit. Please let me know the available dates and times.';});});
 const form=document.getElementById('land-enquiry-form'),frame=document.getElementById('enquiry-response-frame'),phone=document.getElementById('buyer-phone'),phoneE164=document.getElementById('buyer-phone-e164');
@@ -12,7 +21,22 @@ form.addEventListener('submit',function(e){
  phone.setCustomValidity('');phoneE164.value='+91'+phone.value;
  if(sending){e.preventDefault();return;}sending=true;status.textContent='Sending your enquiry securely…';button.disabled=true;button.textContent='Sending…';
 });
-frame.addEventListener('load',function(){if(!sending)return;document.getElementById('enquiry-success').hidden=false;document.body.style.overflow='hidden';});
+window.addEventListener('message',function(event){
+ if(event.source!==frame.contentWindow)return;
+ const data=event.data||{};
+ if(data.type!=='bardhans-lead-result')return;
+ sending=false;
+ const status=document.getElementById('formStatus'),button=form.querySelector('button[type="submit"]');
+ button.disabled=false;button.textContent='Submit Enquiry';
+ status.textContent=data.message||(data.ok?'Enquiry received.':'Submission failed. Please try again.');
+ if(!data.ok&&window.turnstile)window.turnstile.reset();
+ if(data.ok){
+  document.getElementById('enquiry-success').hidden=false;
+  document.body.style.overflow='hidden';
+  form.reset();
+  if(window.turnstile)window.turnstile.reset();
+ }
+});
 
 const gallery=document.getElementById('property-gallery'),lightbox=document.getElementById('gallery-lightbox'),lightboxImage=document.getElementById('lightbox-image'),lightboxCaption=document.getElementById('lightbox-caption'),lightboxClose=document.getElementById('lightbox-close');
 // Keep the lightbox directly under body so fixed positioning always covers the full viewport.
