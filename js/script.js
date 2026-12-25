@@ -21,7 +21,21 @@ form.addEventListener('submit',function(e){
  phone.setCustomValidity('');phoneE164.value='+91'+phone.value;
  if(sending){e.preventDefault();return;}sending=true;status.textContent='Sending your enquiry securely…';button.disabled=true;button.textContent='Sending…';
 });
-frame.addEventListener('load',function(){if(!sending)return;document.getElementById('enquiry-success').hidden=false;document.body.style.overflow='hidden';});
+window.addEventListener('message',function(event){
+ if(event.source!==frame.contentWindow)return;
+ const data=event.data||{};
+ if(data.type!=='bardhans-lead-result')return;
+ sending=false;
+ const status=document.getElementById('formStatus'),button=form.querySelector('button[type="submit"]');
+ button.disabled=false;button.textContent='Submit Enquiry';
+ status.textContent=data.message||(data.ok?'Enquiry received.':'Submission failed. Please try again.');
+ if(data.ok){
+  document.getElementById('enquiry-success').hidden=false;
+  document.body.style.overflow='hidden';
+  form.reset();
+  if(window.turnstile)window.turnstile.reset();
+ }
+});
 
 const gallery=document.getElementById('property-gallery'),lightbox=document.getElementById('gallery-lightbox'),lightboxImage=document.getElementById('lightbox-image'),lightboxCaption=document.getElementById('lightbox-caption'),lightboxClose=document.getElementById('lightbox-close');
 // Keep the lightbox directly under body so fixed positioning always covers the full viewport.
