@@ -1,5 +1,14 @@
 document.getElementById('year').textContent=new Date().getFullYear();
 
+// Capture campaign attribution without using cookies or third-party trackers.
+(function(){
+ const params=new URLSearchParams(window.location.search);
+ const map={'utm-source':'utm_source','utm-medium':'utm_medium','utm-campaign':'utm_campaign','utm-content':'utm_content','utm-term':'utm_term'};
+ Object.keys(map).forEach(function(id){const el=document.getElementById(id);if(el)el.value=(params.get(map[id])||'').slice(0,200);});
+ const landing=document.getElementById('landing-page');if(landing)landing.value=window.location.href.slice(0,1000);
+ const source=document.getElementById('lead-source');if(source)source.value=params.get('utm_source')?'campaign':'website';
+})();
+
 
 document.querySelectorAll('[data-site-visit]').forEach(function(link){link.addEventListener('click',function(){const message=document.getElementById('buyer-message');if(message&&!message.value.trim())message.value='I would like to arrange a site visit. Please let me know the available dates and times.';});});
 const form=document.getElementById('land-enquiry-form'),frame=document.getElementById('enquiry-response-frame'),phone=document.getElementById('buyer-phone'),phoneE164=document.getElementById('buyer-phone-e164');
