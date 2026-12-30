@@ -278,3 +278,30 @@ main#home>.band,main#home>.section{grid-column:1/-1}
   color:#315d43;
   opacity:1;
 }
+
+
+/* Emergency readability override: force all category and section labels to a readable contrast. */
+html body .pill,
+html body .herohead .pill,
+html body .section-head .pill,
+html body .documentation-assurance .pill,
+html body span.pill,
+html body .pill * {
+  color: #193b2a !important;
+  -webkit-text-fill-color: #193b2a !important;
+  background-color: #e8eee5 !important;
+  border-color: #315d43 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html body .pill {
+  border-style: solid !important;
+  border-width: 1px 1px 1px 3px !important;
+  padding: 8px 13px !important;
+  border-radius: 6px !important;
+}
+html body .pill svg {
+  color: #315d43 !important;
+  fill: none !important;
+  opacity: 1 !important;
+}
