@@ -465,3 +465,53 @@ footer.footer>.wrap{
   }
   main#home>.section#enquire>.wrap.enquiry-grid{padding:24px 14px}
 }
+
+
+/* Desktop typography refinement — keep the hero headline intentional */
+@media(min-width:951px){
+  main#home{
+    grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+    column-gap:clamp(30px,3.4vw,54px);
+  }
+  main#home>.herohead{
+    min-width:0;
+    padding-top:52px;
+    padding-bottom:52px;
+  }
+  .herohead h1{
+    width:100%;
+    max-width:700px;
+    font-size:clamp(46px,4.15vw,62px);
+    line-height:1.04;
+    letter-spacing:-.045em;
+    text-wrap:balance;
+  }
+  .herohead p{
+    width:100%;
+    max-width:560px;
+    font-size:15px;
+    line-height:1.72;
+  }
+  main#home>.feature{
+    min-width:0;
+    padding-top:0;
+    padding-bottom:30px;
+    align-content:center;
+  }
+  .hero-photo{
+    height:clamp(390px,34vw,500px);
+  }
+}
+@media(min-width:951px) and (max-width:1250px){
+  main#home{
+    grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);
+    column-gap:28px;
+  }
+  .herohead h1{
+    font-size:clamp(43px,4vw,50px);
+    max-width:560px;
+  }
+  .herohead p{font-size:14px}
+  .hero-photo{height:390px}
+  .photo-copy{left:20px;right:20px;bottom:20px}
+}
