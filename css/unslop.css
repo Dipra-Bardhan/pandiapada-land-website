@@ -252,3 +252,29 @@ main#home>.band,main#home>.section{grid-column:1/-1}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Contrast correction: keep section/category pills readable on every surface. */
+.pill,
+.herohead .pill,
+.section-head .pill,
+.documentation-assurance .pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 12px;
+  border:1px solid #cbd8c9;
+  border-left:3px solid #315d43;
+  border-radius:6px;
+  background:#e8eee5;
+  color:#193b2a;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.4;
+  letter-spacing:.025em;
+  opacity:1;
+  text-shadow:none;
+}
+.pill svg,.herohead .pill svg,.section-head .pill svg{
+  color:#315d43;
+  opacity:1;
+}
