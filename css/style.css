@@ -484,3 +484,35 @@ header{position:fixed;inset:0 0 auto;z-index:100}
 .hero-photo{contain:layout paint}
 .hero-photo img{display:block}
 .gallery img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* Accessibility fix: high-contrast section labels and category pills.
+   Keep the label readable on the warm page background across all sections. */
+html body span.pill,
+html body .section-head span.pill,
+html body .herohead span.pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 13px !important;
+  border: 1px solid #315d43 !important;
+  border-left: 3px solid #193b2a !important;
+  border-radius: 6px !important;
+  background: #e8eee5 !important;
+  background-image: none !important;
+  color: #193b2a !important;
+  -webkit-text-fill-color: #193b2a !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .02em !important;
+  line-height: 1.4 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+html body span.pill *,
+html body span.pill svg,
+html body span.pill svg use {
+  color: #193b2a !important;
+  -webkit-text-fill-color: #193b2a !important;
+  opacity: 1 !important;
+}
