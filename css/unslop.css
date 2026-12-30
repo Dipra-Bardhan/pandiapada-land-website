@@ -252,3 +252,89 @@ main#home>.band,main#home>.section{grid-column:1/-1}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Editorial refinement — THE BARDHAN'S / Pandiapada */
+:root{
+  --paper:#f4f1e8;
+  --surface:#fbfaf6;
+  --ink:#202820;
+  --muted:#626b60;
+  --line:#dedbd0;
+  --deep:#203b2b;
+  --green:#456a4c;
+  --accent:#456a4c;
+}
+body{background:var(--paper);color:var(--ink)}
+header{background:rgba(244,241,232,.97);border-color:var(--line)}
+.nav{min-height:82px}
+.brand .logo{width:72px;height:52px}
+.links a{color:#455247}
+.links a[aria-current="page"],.links a:hover{color:var(--deep)}
+.property-announcement{background:#e9e6dc;color:#3d4c3e;border-bottom-color:#d7d3c7}
+.property-announcement a{color:#263e2d;border-color:#9eaa9c}
+main#home{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);column-gap:clamp(36px,5.5vw,84px);padding-inline:clamp(28px,5vw,76px)}
+main#home>.herohead{padding:64px 0 52px}
+.herohead h1{font-size:clamp(44px,5vw,70px);line-height:1.04;letter-spacing:-.035em;max-width:610px}
+.herohead p{font-size:16px;line-height:1.8;max-width:490px}
+.herohead .pill{margin-bottom:8px}
+main#home>.feature{padding:40px 0 48px;gap:16px}
+.hero-photo{height:clamp(390px,39vw,520px);border-radius:4px;background:#d5d8ca}
+.hero-photo img{object-position:center 48%}
+.shade{background:linear-gradient(0deg,rgba(13,29,18,.78),rgba(13,29,18,.06) 58%,transparent 100%)}
+.photo-copy{left:28px;right:28px;bottom:28px}
+.photo-copy h2{font-size:clamp(30px,3vw,42px);max-width:460px}
+.photo-copy p{max-width:390px}
+.hero-actions .cta,.outline{border-radius:4px}
+.info-stack{gap:0;border-top:1px solid var(--line)}
+.info-card{min-height:74px;padding:13px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;gap:13px}
+.info-card:hover{background:rgba(255,255,255,.38);padding-inline:10px}
+.info-icon{width:34px;height:34px;flex-basis:34px;border-radius:3px;background:#e5e8de}
+.info-card h3{font-size:14px}
+.info-card p{font-size:12px}
+.info-card .arrow{display:block;margin-left:auto}
+main#home>.quick{padding:0 0 34px;border-color:var(--line)}
+.quick a{min-height:76px;padding:14px 18px}
+.quick a:hover{background:#e9e6dc}
+.quick .qicon{color:var(--deep)}
+.band{background:#203b2b}
+.band .cta{border-radius:4px}
+.section{padding:clamp(60px,7vw,96px) 0}
+.section-head h2,.enquiry-grid>div:first-child h2{letter-spacing:-.025em}
+.property-card,.document-card,.formbox,.faq-item,.location-accordion,.documentation-assurance{border-radius:4px}
+.property-card{background:var(--surface)}
+.location{background:#e9e6dc}
+.location-accordion{background:var(--surface)}
+.document-grid{border-radius:4px}
+.gallery figure{border-radius:4px}
+.gallery figure:after{border-radius:2px}
+.formbox{background:var(--surface)}
+.form-input,.phone-row,.captcha{border-radius:4px}
+.cta,.dip-compose button,.dip-quick button{border-radius:4px}
+.dip-launcher{border-radius:4px}
+.dip-window{border-radius:6px}
+.footer{background:#182d20}
+@media(max-width:950px){
+ main#home{grid-template-columns:1fr;padding-inline:28px}
+ main#home>.herohead{padding:46px 0 22px}
+ main#home>.feature{padding:0 0 34px}
+ .hero-photo{height:clamp(340px,55vw,480px)}
+ .info-stack{border-top:1px solid var(--line)}
+}
+@media(max-width:650px){
+ .wrap{width:calc(100% - 36px)}
+ .nav{min-height:68px}
+ .brand .logo{width:52px;height:42px}
+ main#home{padding-inline:18px}
+ main#home>.herohead{padding:36px 0 20px}
+ .herohead h1{font-size:clamp(37px,10vw,48px)}
+ .herohead p{font-size:14px}
+ .hero-photo{height:340px}
+ .photo-copy{left:16px;right:16px;bottom:16px}
+ .photo-copy h2{font-size:29px}
+ .info-card{min-height:68px}
+ .quick a{padding:12px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+}
