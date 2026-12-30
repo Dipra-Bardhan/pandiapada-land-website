@@ -366,3 +366,102 @@ section>.wrap,
     width:calc(100% - 28px);
   }
 }
+
+
+/* FINAL EDGE-TO-EDGE PASS — remove nested max-width gutters */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{margin:0}
+header>.wrap.nav{
+  width:100%;
+  max-width:none;
+  padding-inline:clamp(22px,4vw,72px);
+}
+main#home{
+  display:grid;
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:0;
+}
+main#home>.herohead{
+  width:100%;
+  padding-inline:clamp(22px,4vw,72px);
+}
+main#home>.herohead>.wrap{
+  width:100%;
+  max-width:none;
+  margin:0;
+}
+main#home>.feature,
+main#home>.quick{
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding-inline:clamp(22px,4vw,72px);
+}
+main#home>.quick{padding-top:0}
+main#home>.band,
+main#home>.section{
+  width:100%;
+  max-width:none;
+  margin-inline:0;
+}
+main#home>.section>.wrap,
+main#home>.band>.wrap,
+main#home>section>.wrap{
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding-inline:clamp(22px,4vw,72px);
+}
+main#home>.section#enquire>.wrap.enquiry-grid{
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:clamp(30px,4vw,60px) clamp(22px,4vw,72px);
+}
+main#home>.section#enquire{padding-inline:0}
+main#home>.section#enquire>.wrap.enquiry-grid{
+  border-left:0;
+  border-right:0;
+  border-radius:0;
+}
+main#home>.section#faq>.wrap{width:100%;max-width:none}
+main#home>.band>.bandin{
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding-inline:clamp(22px,4vw,72px);
+}
+footer.footer>.wrap{
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding-inline:clamp(22px,4vw,72px);
+}
+@media(max-width:950px){
+  header>.wrap.nav{padding-inline:20px}
+  main#home>.herohead,
+  main#home>.feature,
+  main#home>.quick,
+  main#home>.section>.wrap,
+  main#home>.band>.wrap,
+  main#home>.band>.bandin,
+  footer.footer>.wrap{
+    padding-inline:20px;
+  }
+  main#home>.section#enquire>.wrap.enquiry-grid{padding:28px 20px}
+}
+@media(max-width:650px){
+  header>.wrap.nav{padding-inline:14px}
+  main#home>.herohead,
+  main#home>.feature,
+  main#home>.quick,
+  main#home>.section>.wrap,
+  main#home>.band>.wrap,
+  main#home>.band>.bandin,
+  footer.footer>.wrap{
+    padding-inline:14px;
+  }
+  main#home>.section#enquire>.wrap.enquiry-grid{padding:24px 14px}
+}
