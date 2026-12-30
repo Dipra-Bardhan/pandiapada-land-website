@@ -320,3 +320,49 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
   #enquire>.wrap.enquiry-grid{width:calc(100% - 28px);padding:24px 16px;gap:18px}
   #enquire .formbox{padding:18px 15px}
 }
+
+
+/* Full-bleed site layout — remove the oversized outer gutters consistently */
+.wrap{
+  width:calc(100% - clamp(32px,4vw,80px));
+  max-width:none;
+}
+main#home{
+  width:100%;
+  max-width:none;
+  padding-inline:clamp(20px,3.2vw,64px);
+}
+main#home>.herohead .wrap{
+  width:100%;
+  max-width:none;
+}
+.band .bandin{
+  width:calc(100% - clamp(32px,4vw,80px));
+  max-width:none;
+}
+.section>.wrap,
+section>.wrap,
+.footer>.wrap{
+  width:calc(100% - clamp(32px,4vw,80px));
+  max-width:none;
+}
+.faq-list{
+  width:100%;
+  max-width:none;
+}
+#enquire>.wrap.enquiry-grid{
+  width:calc(100% - clamp(32px,4vw,80px));
+  max-width:none;
+}
+@media(max-width:950px){
+  main#home{padding-inline:22px}
+  .wrap,.section>.wrap,section>.wrap,.footer>.wrap,.band .bandin{
+    width:calc(100% - 36px);
+  }
+}
+@media(max-width:650px){
+  main#home{padding-inline:14px}
+  .wrap,.section>.wrap,section>.wrap,.footer>.wrap,.band .bandin{
+    width:calc(100% - 28px);
+  }
+}
