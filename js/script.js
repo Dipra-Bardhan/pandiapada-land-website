@@ -151,3 +151,34 @@ document.querySelectorAll('[data-document-request]').forEach(function(link){
   if(nav.classList.contains('menu-open')&&!nav.contains(event.target))closeMenu();
  });
 })();
+
+
+/* Subtle pointer-driven 3D tilt for the property hero.
+   Disabled for touch-first devices and reduced-motion preferences. */
+(function(){
+  const card=document.querySelector('.hero-photo');
+  if(!card||!window.matchMedia)return;
+  const finePointer=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!finePointer||reduced)return;
+  let frame=0,lastX=0,lastY=0;
+  function move(event){
+    const rect=card.getBoundingClientRect();
+    const x=(event.clientX-rect.left)/rect.width;
+    const y=(event.clientY-rect.top)/rect.height;
+    lastX=(.5-y)*5;
+    lastY=(x-.5)*7;
+    if(frame)return;
+    frame=requestAnimationFrame(function(){
+      card.style.transform='perspective(1100px) rotateX('+lastX+'deg) rotateY('+lastY+'deg) translateY(-2px)';
+      frame=0;
+    });
+  }
+  function reset(){
+    if(frame){cancelAnimationFrame(frame);frame=0;}
+    card.style.transform='';
+  }
+  card.addEventListener('pointermove',move,{passive:true});
+  card.addEventListener('pointerleave',reset,{passive:true});
+  card.addEventListener('pointercancel',reset,{passive:true});
+})();
