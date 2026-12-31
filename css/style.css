@@ -516,3 +516,47 @@ html body span.pill svg use {
   -webkit-text-fill-color: #193b2a !important;
   opacity: 1 !important;
 }
+
+
+/*
+ * Desktop layout integrity patch
+ * Keep the two-column composition limited to the hero and property feature.
+ * All subsequent sections span the complete content width instead of being
+ * auto-placed into the hero grid.
+ */
+@media (min-width: 951px) {
+  main#home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    grid-auto-flow: row;
+    column-gap: clamp(30px, 3.4vw, 54px);
+    align-items: start;
+  }
+
+  main#home > .herohead {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  main#home > .feature {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  main#home > :not(.herohead):not(.feature) {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 950px) {
+  main#home {
+    display: block;
+  }
+
+  main#home > * {
+    min-width: 0;
+  }
+}
