@@ -40,6 +40,8 @@ window.addEventListener('message',function(event){
 
 const gallery=document.getElementById('property-gallery'),lightbox=document.getElementById('gallery-lightbox'),lightboxImage=document.getElementById('lightbox-image'),lightboxCaption=document.getElementById('lightbox-caption'),lightboxClose=document.getElementById('lightbox-close'),lightboxPrev=document.getElementById('lightbox-prev'),lightboxNext=document.getElementById('lightbox-next');
 const galleryFigures=Array.from(gallery.querySelectorAll('figure'));
+// Portal the lightbox to body so it escapes section/container clipping and spans the viewport.
+document.body.appendChild(lightbox);
 let activeGalleryIndex=0,touchStartX=0,touchStartY=0;
 function showGalleryPhoto(index){
  activeGalleryIndex=(index+galleryFigures.length)%galleryFigures.length;
