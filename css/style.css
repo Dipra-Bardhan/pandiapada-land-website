@@ -1398,3 +1398,97 @@ html body #gallery-lightbox.lightbox{
  transform:none!important;
 }
 html body #gallery-lightbox.lightbox[hidden]{display:none!important}
+
+/* Premium interactive buyer due-diligence card */
+.documentation-assurance#buyer-diligence-card{
+ display:block;position:relative;min-width:0;min-height:620px;padding:0;
+ border:0;background:transparent;text-align:initial;perspective:1400px;
+ cursor:pointer;outline:none;isolation:isolate;
+}
+#buyer-diligence-card:focus-visible{outline:3px solid #b99b5a;outline-offset:6px;border-radius:5px}
+.documentation-assurance-inner{position:relative;width:100%;min-height:620px;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.72,.2,1)}
+#buyer-diligence-card:hover .documentation-assurance-inner,
+#buyer-diligence-card.is-flipped .documentation-assurance-inner{transform:rotateY(180deg)}
+.documentation-assurance-face{
+ position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;min-height:620px;padding:34px 27px;overflow:hidden;
+ border:1px solid #d9d3c2;border-radius:5px;
+ backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ box-shadow:0 18px 46px rgba(22,45,31,.09),inset 0 1px 0 rgba(255,255,255,.85);
+}
+.documentation-assurance-front{
+ background:radial-gradient(ellipse at 50% 0%,rgba(222,203,157,.24),transparent 42%),linear-gradient(155deg,#f5f3eb 0%,#eeece4 100%);
+}
+.documentation-assurance-front:before,.documentation-assurance-back:before{
+ content:"";position:absolute;inset:9px;border:1px solid rgba(174,151,99,.22);pointer-events:none;
+}
+.documentation-assurance-front .documentation-shield{
+ display:grid;place-items:center;width:86px;height:86px;margin:0 auto 24px;
+ border:1px solid #d7e4cb;border-radius:24px;background:linear-gradient(145deg,#e7f2df,#d7e9ce);
+ color:#286743;box-shadow:0 12px 26px rgba(32,91,54,.09);
+}
+.documentation-assurance-front .documentation-shield .site-icon{width:47px;height:47px}
+.documentation-assurance-front .documentation-flip-eyebrow{
+ margin:0 0 16px;color:#607762;font-size:12px;font-weight:800;letter-spacing:2.1px;text-transform:uppercase;
+}
+.documentation-assurance-front h3{
+ margin:0 0 30px;color:#183626;font:700 clamp(27px,2.1vw,38px)/1.13 "Playfair Display",Georgia,serif;
+ text-align:center;
+}
+.documentation-assurance-front>p:not(.documentation-disclaimer){
+ max-width:440px;margin:0 0 27px;color:#29352d;font-size:clamp(16px,1.3vw,20px);line-height:1.65;text-align:center;
+}
+.documentation-assurance-front ul{
+ display:grid;gap:15px;width:100%;max-width:430px;margin:0;padding:0;list-style:none;
+}
+.documentation-assurance-front li{
+ position:relative;padding-left:29px;color:#465248;font-size:15px;line-height:1.45;
+}
+.documentation-assurance-front li:before{
+ content:"✓";position:absolute;left:0;top:-1px;color:#1b5b3a;font-size:19px;font-weight:900;
+}
+.documentation-assurance-front .documentation-disclaimer{
+ width:100%;max-width:430px;margin:25px 0 0;padding-top:20px;
+ border-top:1px solid rgba(53,78,57,.14);color:#73766e;font-size:12px;line-height:1.6;text-align:left;
+}
+.documentation-card-hint{
+ margin-top:22px;color:#7c775f;font-size:9px;font-weight:800;letter-spacing:1.5px;text-align:center;
+}
+.documentation-assurance-back{
+ transform:rotateY(180deg);justify-content:center;text-align:center;color:#fff;
+ background:radial-gradient(ellipse at 50% 12%,rgba(196,165,98,.2),transparent 42%),linear-gradient(150deg,#173c2a 0%,#0b2a1d 58%,#071d15 100%);
+ border-color:#b69a60;
+}
+.documentation-assurance-back:before{border-color:rgba(218,193,133,.3)}
+.documentation-back-kicker{color:#dfc88f;font-size:10px;font-weight:800;letter-spacing:2px}
+.documentation-verified-seal{
+ display:grid;place-items:center;width:112px;height:112px;margin:28px auto 24px;
+ border:1px solid rgba(230,213,169,.8);border-radius:50%;
+ background:radial-gradient(circle,#f6f2df 0%,#dce9cf 72%,#b9d2b1 100%);
+ box-shadow:0 0 0 9px rgba(224,209,165,.08),0 16px 38px rgba(0,0,0,.24);
+}
+.documentation-verified-seal svg{width:70px;height:70px;fill:none;stroke:#17633f;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}
+.documentation-verified-label{color:#e4d19e;font-size:11px;font-weight:800;letter-spacing:2.5px}
+.documentation-assurance-back h3{margin:16px 0;color:#fff;font:700 32px/1.15 "Playfair Display",Georgia,serif}
+.documentation-assurance-back>p{max-width:350px;margin:0;color:#e0e8df;font-size:16px;line-height:1.65}
+.documentation-back-rule{width:58px;height:1px;margin:30px auto;background:linear-gradient(90deg,transparent,#d6bd7f,transparent)}
+.documentation-back-note{max-width:350px;color:#c3d0c5;font-size:12px;line-height:1.65}
+.documentation-assurance-back .documentation-card-hint{color:#d7c48f}
+@media(max-width:950px){
+ .documentation-assurance#buyer-diligence-card{width:min(100%,520px);margin:0 auto;min-height:590px}
+ .documentation-assurance-inner,.documentation-assurance-face{min-height:590px}
+}
+@media(max-width:650px){
+ .documentation-assurance#buyer-diligence-card{width:100%;max-width:460px;min-height:610px}
+ .documentation-assurance-inner,.documentation-assurance-face{min-height:610px}
+ .documentation-assurance-front{padding:30px 24px}
+ .documentation-assurance-front h3{font-size:29px;margin-bottom:22px}
+ .documentation-assurance-front>p:not(.documentation-disclaimer){font-size:16px;line-height:1.55;margin-bottom:22px}
+ .documentation-assurance-front ul{gap:12px}
+ .documentation-assurance-front li{font-size:14px}
+ .documentation-assurance-front .documentation-disclaimer{font-size:11px;margin-top:20px;padding-top:15px}
+ .documentation-verified-seal{width:96px;height:96px}
+ .documentation-verified-seal svg{width:60px;height:60px}
+ .documentation-assurance-back h3{font-size:27px}
+}
+@media(prefers-reduced-motion:reduce){.documentation-assurance-inner{transition:none}}
