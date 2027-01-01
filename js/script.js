@@ -56,6 +56,13 @@ function openGalleryPhoto(figure){
  if(index<0)return;
  showGalleryPhoto(index);
  lightbox.hidden=false;
+ // Re-assert viewport geometry when opened to avoid stale layout positioning.
+ lightbox.style.setProperty('position','fixed','important');
+ lightbox.style.setProperty('inset','0','important');
+ lightbox.style.setProperty('top','0','important');
+ lightbox.style.setProperty('left','0','important');
+ lightbox.style.setProperty('width','100vw','important');
+ lightbox.style.setProperty('height','100dvh','important');
  document.body.style.overflow='hidden';
  lightboxClose.focus();
 }
