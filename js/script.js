@@ -197,3 +197,33 @@ document.querySelectorAll('[data-document-request]').forEach(function(link){
   if(nav.classList.contains('menu-open')&&!nav.contains(event.target))closeMenu();
  });
 })();
+
+/* Touch and keyboard support for the buyer due-diligence flip card. */
+(function(){
+ const card=document.getElementById('buyer-diligence-card');
+ if(!card)return;
+ function toggleCard(){
+  const flipped=card.classList.toggle('is-flipped');
+  card.setAttribute('aria-pressed',String(flipped));
+  const back=card.querySelector('.documentation-assurance-back');
+  if(back)back.setAttribute('aria-hidden',String(!flipped));
+ }
+ card.addEventListener('click',function(event){
+  if(window.matchMedia('(hover: none), (pointer: coarse)').matches){
+   event.preventDefault();toggleCard();
+  }
+ });
+ card.addEventListener('keydown',function(event){
+  if(event.key==='Enter'||event.key===' '){
+   event.preventDefault();toggleCard();
+  }
+ });
+ card.addEventListener('mouseleave',function(){
+  if(!window.matchMedia('(hover: none), (pointer: coarse)').matches){
+   card.classList.remove('is-flipped');
+   card.setAttribute('aria-pressed','false');
+   const back=card.querySelector('.documentation-assurance-back');
+   if(back)back.setAttribute('aria-hidden','true');
+  }
+ });
+})();
