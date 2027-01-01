@@ -1381,3 +1381,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible,figure:focus-visible{
  #gallery-lightbox .lightbox-next{right:10px}
  #gallery-lightbox .lightbox-hint{bottom:8px;font-size:10px}
 }
+
+
+/* Hard-pin the gallery overlay to the viewport; avoid inherited layout/transform clipping. */
+html body #gallery-lightbox.lightbox{
+ position:fixed!important;
+ inset:0!important;
+ top:0!important;right:0!important;bottom:0!important;left:0!important;
+ width:100vw!important;
+ height:100vh!important;
+ height:100dvh!important;
+ min-height:100vh!important;
+ margin:0!important;
+ box-sizing:border-box!important;
+ z-index:2147483000!important;
+ transform:none!important;
+}
+html body #gallery-lightbox.lightbox[hidden]{display:none!important}
